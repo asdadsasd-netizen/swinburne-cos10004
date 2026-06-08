@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="2.7.1" version="1.0">
+This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
+<lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#Memory" name="4"/>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#Base" name="6">
+    <tool name="Text Tool">
+      <a name="text" val=""/>
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="center"/>
+      <a name="valign" val="base"/>
+    </tool>
+  </lib>
+  <main name="main"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool lib="6" map="Button2" name="Menu Tool"/>
+    <tool lib="6" map="Button3" name="Menu Tool"/>
+    <tool lib="6" map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool lib="6" name="Poke Tool"/>
+    <tool lib="6" name="Edit Tool"/>
+    <tool lib="6" name="Text Tool">
+      <a name="text" val=""/>
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="center"/>
+      <a name="valign" val="base"/>
+    </tool>
+    <sep/>
+    <tool lib="0" name="Pin">
+      <a name="tristate" val="false"/>
+    </tool>
+    <tool lib="0" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </tool>
+    <tool lib="1" name="NOT Gate"/>
+    <tool lib="1" name="AND Gate"/>
+    <tool lib="1" name="OR Gate"/>
+  </toolbar>
+  <circuit name="main">
+    <a name="circuit" val="main"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="SansSerif plain 12"/>
+    <wire from="(420,550)" to="(670,550)"/>
+    <wire from="(420,670)" to="(670,670)"/>
+    <wire from="(240,140)" to="(240,150)"/>
+    <wire from="(240,160)" to="(240,170)"/>
+    <wire from="(730,650)" to="(920,650)"/>
+    <wire from="(860,690)" to="(920,690)"/>
+    <wire from="(320,120)" to="(370,120)"/>
+    <wire from="(380,320)" to="(480,320)"/>
+    <wire from="(380,400)" to="(480,400)"/>
+    <wire from="(320,190)" to="(360,190)"/>
+    <wire from="(440,350)" to="(440,440)"/>
+    <wire from="(450,280)" to="(450,370)"/>
+    <wire from="(510,590)" to="(510,610)"/>
+    <wire from="(510,610)" to="(510,630)"/>
+    <wire from="(370,120)" to="(410,120)"/>
+    <wire from="(860,610)" to="(860,690)"/>
+    <wire from="(420,610)" to="(510,610)"/>
+    <wire from="(300,340)" to="(330,340)"/>
+    <wire from="(180,420)" to="(330,420)"/>
+    <wire from="(180,340)" to="(180,380)"/>
+    <wire from="(180,380)" to="(180,420)"/>
+    <wire from="(560,300)" to="(590,300)"/>
+    <wire from="(560,420)" to="(590,420)"/>
+    <wire from="(1010,670)" to="(1040,670)"/>
+    <wire from="(240,170)" to="(260,170)"/>
+    <wire from="(870,530)" to="(870,590)"/>
+    <wire from="(1030,550)" to="(1030,610)"/>
+    <wire from="(1030,550)" to="(1040,550)"/>
+    <wire from="(560,300)" to="(560,350)"/>
+    <wire from="(130,210)" to="(260,210)"/>
+    <wire from="(240,160)" to="(370,160)"/>
+    <wire from="(200,380)" to="(330,380)"/>
+    <wire from="(200,300)" to="(330,300)"/>
+    <wire from="(730,570)" to="(910,570)"/>
+    <wire from="(970,550)" to="(1030,550)"/>
+    <wire from="(240,150)" to="(360,150)"/>
+    <wire from="(360,190)" to="(410,190)"/>
+    <wire from="(150,300)" to="(200,300)"/>
+    <wire from="(440,350)" to="(560,350)"/>
+    <wire from="(200,300)" to="(200,380)"/>
+    <wire from="(450,370)" to="(560,370)"/>
+    <wire from="(870,530)" to="(910,530)"/>
+    <wire from="(860,610)" to="(1030,610)"/>
+    <wire from="(440,440)" to="(480,440)"/>
+    <wire from="(1010,590)" to="(1010,670)"/>
+    <wire from="(150,380)" to="(180,380)"/>
+    <wire from="(180,340)" to="(270,340)"/>
+    <wire from="(540,300)" to="(560,300)"/>
+    <wire from="(450,280)" to="(480,280)"/>
+    <wire from="(540,420)" to="(560,420)"/>
+    <wire from="(510,590)" to="(670,590)"/>
+    <wire from="(510,630)" to="(670,630)"/>
+    <wire from="(370,120)" to="(370,160)"/>
+    <wire from="(360,150)" to="(360,190)"/>
+    <wire from="(980,670)" to="(1010,670)"/>
+    <wire from="(240,140)" to="(260,140)"/>
+    <wire from="(870,590)" to="(1010,590)"/>
+    <wire from="(560,370)" to="(560,420)"/>
+    <wire from="(130,100)" to="(260,100)"/>
+    <comp lib="1" loc="(540,300)" name="NOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(130,100)" name="Pin">
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp lib="1" loc="(320,190)" name="NOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(150,380)" name="Pin">
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp lib="0" loc="(420,550)" name="Pin">
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp lib="0" loc="(590,420)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(1040,550)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(420,670)" name="Pin">
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp lib="1" loc="(380,400)" name="AND Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(420,610)" name="Clock"/>
+    <comp lib="0" loc="(1040,670)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(590,300)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(130,210)" name="Pin">
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp lib="6" loc="(627,288)" name="Text">
+      <a name="text" val="Q"/>
+    </comp>
+    <comp lib="0" loc="(150,300)" name="Clock"/>
+    <comp lib="1" loc="(970,550)" name="NOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="1" loc="(540,420)" name="NOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(410,120)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="1" loc="(730,650)" name="NAND Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="1" loc="(730,570)" name="NAND Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="1" loc="(380,320)" name="AND Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="6" loc="(435,170)" name="Text">
+      <a name="text" val="Q'"/>
+    </comp>
+    <comp lib="1" loc="(300,340)" name="NOT Gate"/>
+    <comp lib="1" loc="(980,670)" name="NOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="6" loc="(1066,527)" name="Text">
+      <a name="text" val="Q"/>
+    </comp>
+    <comp lib="6" loc="(1067,652)" name="Text">
+      <a name="text" val="Q'"/>
+    </comp>
+    <comp lib="6" loc="(439,97)" name="Text">
+      <a name="text" val="Q"/>
+    </comp>
+    <comp lib="6" loc="(232,70)" name="Text">
+      <a name="text" val="RS Flip Flop"/>
+    </comp>
+    <comp lib="0" loc="(410,190)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="6" loc="(237,257)" name="Text">
+      <a name="text" val="D Flip Flop"/>
+    </comp>
+    <comp lib="6" loc="(625,414)" name="Text">
+      <a name="text" val="Q'"/>
+    </comp>
+    <comp lib="1" loc="(320,120)" name="NOR Gate">
+      <a name="inputs" val="2"/>
+    </comp>
+  </circuit>
+</project>

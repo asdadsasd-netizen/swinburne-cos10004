@@ -1,0 +1,358 @@
+  1|      mov r3,#Y
+  2|      mov r4,#N
+  3|      ldrb r3, [r3]
+  4|      ldrb r4, [r4]
+  5|      mov r8, #0        // work with timer label and stick label
+  6|      mov r9, #5000000
+  7|      mov r10, #.red
+  8|      mov r11, #.green
+  9|      mov r12, #.white
+ 10|      mov r13,#.PixelScreen
+ 11|Interface: 
+ 12|      str r11, .Pixel0  // DRAW P1 icon
+ 13|      str r11, .Pixel1
+ 14|      str r11, .Pixel2
+ 15|      str r11, .Pixel6
+ 16|      str r11, .Pixel32
+ 17|      str r11, .Pixel35
+ 18|      str r11, .Pixel5
+ 19|      str r11, .Pixel38
+ 20|      str r11, .Pixel67
+ 21|      str r11, .Pixel70
+ 22|      str r11, .Pixel102
+ 23|      str r11, .Pixel134
+ 24|      str r11, .Pixel165
+ 25|      str r11, .Pixel166
+ 26|      str r11, .Pixel167
+ 27|      str r11, .Pixel64
+ 28|      str r11, .Pixel96
+ 29|      str r11, .Pixel97
+ 30|      str r11, .Pixel98
+ 31|      str r11, .Pixel128
+ 32|      str r11, .Pixel160
+ 33|      str r10, .Pixel16 // border
+ 34|      str r10, .Pixel48
+ 35|      str r10, .Pixel80
+ 36|      str r10, .Pixel112
+ 37|      str r10, .Pixel144
+ 38|      str r10, .Pixel176
+ 39|      str r10, .Pixel208
+ 40|      str r10, .Pixel240
+ 41|      str r10, .Pixel272
+ 42|      str r10, .Pixel304
+ 43|      str r10, .Pixel336
+ 44|      str r10, .Pixel368
+ 45|      str r10, .Pixel400
+ 46|      str r10, .Pixel432
+ 47|      str r10, .Pixel464
+ 48|      str r10, .Pixel496
+ 49|      str r10, .Pixel528
+ 50|      str r10, .Pixel560
+ 51|      str r10, .Pixel592
+ 52|      str r10, .Pixel624
+ 53|      str r10, .Pixel656
+ 54|      str r10, .Pixel688
+ 55|      str r10, .Pixel720
+ 56|      str r10, .Pixel752
+ 57|      str r11, .Pixel20 // Draw P2 icon
+ 58|      str r11, .Pixel18
+ 59|      str r11, .Pixel19
+ 60|      str r11, .Pixel50
+ 61|      str r11, .Pixel82
+ 62|      str r11, .Pixel114
+ 63|      str r11, .Pixel146
+ 64|      str r11, .Pixel178
+ 65|      str r11, .Pixel53
+ 66|      str r11, .Pixel85
+ 67|      str r11, .Pixel116
+ 68|      str r11, .Pixel115
+ 69|      str r11, .Pixel114
+ 70|      str r11, .Pixel23
+ 71|      str r11, .Pixel24
+ 72|      str r11, .Pixel25
+ 73|      str r11, .Pixel87
+ 74|      str r11, .Pixel88
+ 75|      str r11, .Pixel89
+ 76|      str r11, .Pixel119
+ 77|      str r11, .Pixel151
+ 78|      str r11, .Pixel183
+ 79|      str r11, .Pixel184
+ 80|      str r11, .Pixel185
+ 81|      str r11, .Pixel186
+ 82|      str r11, .Pixel26
+ 83|      str r11, .Pixel58
+ 84|      str r11, .Pixel90
+ 85|nameinput:              // Asking name
+ 86|      BL Timer
+ 87|      mov r0, #msg1
+ 88|      str r0, .WriteString
+ 89|      mov r0, #myName
+ 90|      str r0, .ReadString
+ 91|      BL Timer
+ 92|stickinput:             //asking total stick
+ 93|      mov r1, #msg2
+ 94|      str r1, .WriteString
+ 95|      ldr r1, .InputNum
+ 96|      mov r5, r1        //human stick
+ 97|      mov r6, r1        //computer stick
+ 98|      BL Timer
+ 99|      B Condition
+100|Output:                 // launch information given 
+101|      BL Timer
+102|      mov r0, #urname
+103|      str r0, .WriteString
+104|      mov r0, #myName
+105|      str r0, .WriteString 
+106|      BL Timer
+107|      mov r0, #urstick
+108|      str r0, .WriteString
+109|      mov r0, r1
+110|      str r0, .WriteSignedNum
+111|      BL Timer
+112|      B Stage2
+113|Condition:              // check if the total stick is correct
+114|      cmp r1, #100
+115|      BGT False
+116|      cmp r1, #5
+117|      BLT False 
+118|      B Output
+119|Condition2:             // check if the number of removed stick is correct 
+120|      cmp r2, #3
+121|      BGT False2
+122|      cmp r2, #1
+123|      BLT False2
+124|      sub r5,r5,r2
+125|      cmp r5, #1
+126|      BEQ Winner1       // if human win
+127|      cmp r5, #0
+128|      BEQ Draw
+129|      B Computer
+130|Condition3:             // check if the decision from user is true or false
+131|      ldrb r0, [r0]
+132|      cmp r0, r3
+133|      BEQ nameinput
+134|      cmp r0, r4
+135|      BNE False3
+136|      HALT
+137|False:                  // if the first condition is false 
+138|      mov r0, #msg3
+139|      str r0, .WriteString
+140|      B stickinput
+141|False2:                 // if second condition is false
+142|      mov r0, #msg3
+143|      str r0, .WriteString
+144|      B Asking
+145|False3:
+146|      mov r0, #msg3
+147|      str r0, .WriteString
+148|      B Again
+149|Stage2:                 //stage 2 required output
+150|      BL Timer
+151|      mov r0, #player
+152|      str r0, .WriteString
+153|      mov r0, #myName
+154|      str r0, .WriteString 
+155|      mov r0, #stick
+156|      str r0, .WriteString 
+157|      mov r0, r1
+158|      str r0, .WriteSignedNum
+159|      mov r0, #remain
+160|      str r0, .WriteString
+161|      BL Timer
+162|Asking:                 // asking for number of stick human want to remove
+163|      Bl ourturn
+164|      BL Timer
+165|      mov r0, #player
+166|      str r0, .WriteString
+167|      mov r0, #myName
+168|      str r0, .WriteString 
+169|      mov r0, #remove
+170|      str r0, .WriteString
+171|      ldr r2, .InputNum
+172|      B Condition2
+173|Computer:               //computer turn
+174|      BL botturn
+175|      BL Timer
+176|      mov r0, #turn
+177|      str r0, .WriteString
+178|      BL Timer
+179|      ldr r7, .Random   // pick random 1-3 stick
+180|      AND R7, R7, #0x00000003
+181|      cmp r7, #0        // check multiples condition
+182|      BEQ illegal
+183|      cmp r7, r6
+184|      BGT illegal 
+185|      sub r6,r6,r7
+186|      mov r0, #botremove
+187|      str r0, .WriteString
+188|      BL Timer
+189|      mov r0, r7
+190|      str r0, .WriteSignedNum
+191|      BL Timer
+192|      mov r0, #botstick
+193|      str r0, .WriteString
+194|      BL Timer
+195|      mov r0, #botremaining
+196|      str r0, .WriteString
+197|      BL Timer
+198|      mov r0, r6
+199|      str r0, .WriteSignedNum
+200|      BL Timer
+201|      cmp r6, #1
+202|      BEQ Winner2       // if computer win
+203|      cmp r6, #0
+204|      BEQ Draw
+205|      mov r0, #humanturn
+206|      str r0, .WriteString
+207|      BL Timer
+208|      mov r0, #ourstick
+209|      str r0, .WriteString
+210|      BL Timer
+211|      mov r0, r5
+212|      str r0, .WriteSignedNum
+213|      BL Timer
+214|      B Asking
+215|Winner1:                //Human win
+216|      BL Timer
+217|      mov r0, #myName
+218|      str r0, .WriteString
+219|      mov r0, #winner
+220|      str r0, .WriteString
+221|      BL Timer
+222|      mov r0, #botname
+223|      str r0, .WriteString
+224|      mov r0, #loser
+225|      str r0, .WriteString
+226|      BL Timer
+227|      B Again
+228|Winner2:                //bot win
+229|      BL Timer
+230|      mov r0, #botname
+231|      str r0, .WriteString
+232|      mov r0, #winner
+233|      str r0, .WriteString
+234|      BL Timer
+235|      mov r0, #myName
+236|      str r0, .WriteString
+237|      mov r0, #loser
+238|      str r0, .WriteString
+239|      BL Timer
+240|      B Again
+241|Again:
+242|      mov r0, #again
+243|      str r0, .WriteString
+244|      mov r0, #userdecision
+245|      str r0, .ReadString
+246|      B Condition3
+247|Gameover:               //game over it's from stage 2, remain useless in stage 3
+248|      mov r0, #gameover
+249|      str r0, .WriteString
+250|      HALT
+251|Draw:                   // draw
+252|      BL Timer
+253|      mov r0, #draw
+254|      str r0, .WriteString
+255|      BL Timer
+256|      B Again
+257|Timer:
+258|      add r8,r8,#1
+259|      cmp r8,r9
+260|      BNE Timer
+261|      mov r8, #0
+262|      mov r9, #5000000
+263|      mov pc,lr
+264|ourturn:
+265|      str r12, .Pixel503 //del bot arrow
+266|      str r12, .Pixel504
+267|      str r12, .Pixel505
+268|      str r12, .Pixel506
+269|      str r12, .Pixel507
+270|      str r12, .Pixel474
+271|      str r12, .Pixel473
+272|      str r12, .Pixel472
+273|      str r12, .Pixel441
+274|      str r12, .Pixel537
+275|      str r12, .Pixel536
+276|      str r12, .Pixel538
+277|      str r12, .Pixel568
+278|      str r12, .Pixel569
+279|      str r12, .Pixel570
+280|      str r11, .Pixel485 //Draw arrow
+281|      str r11, .Pixel486
+282|      str r11, .Pixel487
+283|      str r11, .Pixel488
+284|      str r11, .Pixel489
+285|      str r11, .Pixel456
+286|      str r11, .Pixel455
+287|      str r11, .Pixel454
+288|      str r11, .Pixel423
+289|      str r11, .Pixel519
+290|      str r11, .Pixel518
+291|      str r11, .Pixel520
+292|      str r11, .Pixel550
+293|      str r11, .Pixel551
+294|      str r11, .Pixel552
+295|      mov pc, lr
+296|botturn: 
+297|      str r12, .Pixel485 //Del human arrow
+298|      str r12, .Pixel486
+299|      str r12, .Pixel487
+300|      str r12, .Pixel488
+301|      str r12, .Pixel489
+302|      str r12, .Pixel456
+303|      str r12, .Pixel455
+304|      str r12, .Pixel454
+305|      str r12, .Pixel423
+306|      str r12, .Pixel519
+307|      str r12, .Pixel518
+308|      str r12, .Pixel520
+309|      str r12, .Pixel550
+310|      str r12, .Pixel551
+311|      str r12, .Pixel552
+312|      str r11, .Pixel503 //draw arrow
+313|      str r11, .Pixel504
+314|      str r11, .Pixel505
+315|      str r11, .Pixel506
+316|      str r11, .Pixel507
+317|      str r11, .Pixel474
+318|      str r11, .Pixel473
+319|      str r11, .Pixel472
+320|      str r11, .Pixel441
+321|      str r11, .Pixel537
+322|      str r11, .Pixel536
+323|      str r11, .Pixel538
+324|      str r11, .Pixel568
+325|      str r11, .Pixel569
+326|      str r11, .Pixel570
+327|      mov pc,lr
+328|illegal:
+329|      BL Timer
+330|      mov r0, #illegalm
+331|      str r0, .WriteString
+332|      B Computer
+333|msg1: .ASCIZ "Please enter your name\n"
+334|myName: .BLOCK 128
+335|botname: .ASCIZ "Computer"
+336|msg2: .ASCIZ "How many matchsticks (5-100)?\n"
+337|msg3: .ASCIZ "Please try again\n"
+338|urname: .ASCIZ "Player 1 is "
+339|urstick: .ASCIZ "\nMatchsticks: "
+340|player: .ASCIZ "\nPlayer "
+341|stick: .ASCIZ ", there are "
+342|remain: .ASCIZ "matchsticks remaining\n"
+343|remove: .ASCIZ ",how many do you want to remove (1-3)?\n"
+344|gameover: .ASCIZ "Game Over"
+345|turn: .ASCIZ "Computer Player's turn\n"
+346|humanturn: .ASCIZ "\nIt's Your turn\n"
+347|botremove: .ASCIZ "Computer has removed "
+348|botstick: .ASCIZ "sticks\n"
+349|botremaining: .ASCIZ "Computer's matchstick remaining:"
+350|winner: .ASCIZ ", YOU WIN!\n"
+351|loser: .ASCIZ ", YOU LOSE!\n"
+352|draw: .ASCIZ " It's a draw!\n"
+353|again: .ASCIZ "Play again (y/n)?\n"
+354|ourstick: .ASCIZ "Your remaining stick:"
+355|userdecision: .BLOCK 128
+356|illegalm: .ASCIZ " Computer moves again due to perform illegal move\n"
+357|Y:    .ASCIZ 'y'
+358|N:    .ASCIZ 'n'

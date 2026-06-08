@@ -1,0 +1,36 @@
+  1|nameinput:
+  2|      mov r0, #msg1
+  3|      str r0, .WriteString
+  4|      mov r0, #myName
+  5|      str r0, .ReadString
+  6|stickinput:
+  7|      mov r1, #msg2
+  8|      str r1, .WriteString
+  9|      ldr r1, .InputNum
+ 10|      B Condition
+ 11|Output:
+ 12|      mov r0, #urname
+ 13|      str r0, .WriteString
+ 14|      mov r0, #myName
+ 15|      str r0, .WriteString 
+ 16|      mov r0, #urstick
+ 17|      str r0, .WriteString
+ 18|      mov r0, r1
+ 19|      str r0, .WriteSignedNum
+ 20|      HALT
+ 21|Condition:
+ 22|      cmp r1, #100
+ 23|      BGT False
+ 24|      cmp r1, #5
+ 25|      BLT False 
+ 26|      B Output
+ 27|False:
+ 28|      mov r0, #msg3
+ 29|      str r0, .WriteString
+ 30|      B stickinput
+ 31|msg1: .ASCIZ "Please enter your name\n"
+ 32|myName: .BLOCK 128
+ 33|msg2: .ASCIZ "How many matchsticks (5-100)?\n"
+ 34|msg3: .ASCIZ "Please try again\n"
+ 35|urname: .ASCIZ "Player 1 is "
+ 36|urstick: .ASCIZ "\nMatchsticks: "

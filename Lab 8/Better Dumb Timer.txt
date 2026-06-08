@@ -1,0 +1,20 @@
+  1|      mov r0,#.green
+  2|      mov r1,#.white
+  3|      mov r2, #1
+  4|flash: 
+  5|      str r0, .Pixel367
+  6|      ldr r3, .Time
+  7|Timer1:
+  8|      ldr r4, .Time
+  9|      sub r5,r4,r3
+ 10|      cmp r5,r2
+ 11|      blt Timer1
+ 12|      str r1, .Pixel367
+ 13|      ldr r3, .Time
+ 14|Timer2:
+ 15|      ldr r4, .Time
+ 16|      sub r5,r4,r3
+ 17|      cmp r5,r2
+ 18|      blt Timer2
+ 19|      b flash
+ 20|      HALT

@@ -1,0 +1,214 @@
+  1|      mov r3,#Y
+  2|      mov r4,#N
+  3|      ldrb r3, [r3]
+  4|      ldrb r4, [r4]
+  5|      mov r8, #0        // work with timer label and stick label
+  6|      mov r9, #5000000
+  7|nameinput:              // Asking name
+  8|      BL Timer
+  9|      mov r0, #msg1
+ 10|      str r0, .WriteString
+ 11|      mov r0, #myName
+ 12|      str r0, .ReadString
+ 13|      BL Timer
+ 14|stickinput:             //asking total stick
+ 15|      mov r1, #msg2
+ 16|      str r1, .WriteString
+ 17|      ldr r1, .InputNum
+ 18|      mov r5, r1        //human stick
+ 19|      mov r6, r1        //computer stick
+ 20|      BL Timer
+ 21|      B Condition
+ 22|Output:                 // launch information given 
+ 23|      BL Timer
+ 24|      mov r0, #urname
+ 25|      str r0, .WriteString
+ 26|      mov r0, #myName
+ 27|      str r0, .WriteString 
+ 28|      BL Timer
+ 29|      mov r0, #urstick
+ 30|      str r0, .WriteString
+ 31|      mov r0, r1
+ 32|      str r0, .WriteSignedNum
+ 33|      BL Timer
+ 34|      B Stage2
+ 35|Condition:              // check if the total stick is correct
+ 36|      cmp r1, #100
+ 37|      BGT False
+ 38|      cmp r1, #5
+ 39|      BLT False 
+ 40|      B Output
+ 41|Condition2:             // check if the number of removed stick is correct 
+ 42|      cmp r2, #3
+ 43|      BGT False2
+ 44|      cmp r2, #1
+ 45|      BLT False2
+ 46|      sub r5,r5,r2
+ 47|      cmp r5, #1
+ 48|      BEQ Winner1       // if human win
+ 49|      cmp r5, #0
+ 50|      BEQ Draw
+ 51|      B Computer
+ 52|Condition3:             // check if the decision from user is true or false
+ 53|      ldrb r0, [r0]
+ 54|      cmp r0, r3
+ 55|      BEQ nameinput
+ 56|      cmp r0, r4
+ 57|      BNE False3
+ 58|      HALT
+ 59|False:                  // if the first condition is false 
+ 60|      mov r0, #msg3
+ 61|      str r0, .WriteString
+ 62|      B stickinput
+ 63|False2:                 // if second condition is false
+ 64|      mov r0, #msg3
+ 65|      str r0, .WriteString
+ 66|      B Asking
+ 67|False3:
+ 68|      mov r0, #msg3
+ 69|      str r0, .WriteString
+ 70|      B Again
+ 71|Stage2:                 //stage 2 required output
+ 72|      BL Timer
+ 73|      mov r0, #player
+ 74|      str r0, .WriteString
+ 75|      mov r0, #myName
+ 76|      str r0, .WriteString 
+ 77|      mov r0, #stick
+ 78|      str r0, .WriteString 
+ 79|      mov r0, r1
+ 80|      str r0, .WriteSignedNum
+ 81|      mov r0, #remain
+ 82|      str r0, .WriteString
+ 83|      BL Timer
+ 84|Asking:                 // asking for number of stick human want to remove
+ 85|      BL Timer
+ 86|      mov r0, #player
+ 87|      str r0, .WriteString
+ 88|      mov r0, #myName
+ 89|      str r0, .WriteString 
+ 90|      mov r0, #remove
+ 91|      str r0, .WriteString
+ 92|      ldr r2, .InputNum
+ 93|      B Condition2
+ 94|Computer:               //computer turn
+ 95|      BL Timer
+ 96|      mov r0, #turn
+ 97|      str r0, .WriteString
+ 98|      BL Timer
+ 99|      ldr r7, .Random   // pick random 1-3 stick
+100|      AND R7, R7, #0x00000003
+101|      cmp r7, #0        // check multiples condition
+102|      BEQ illegal
+103|      cmp r7, r6
+104|      BGT illegal 
+105|      sub r6,r6,r7
+106|      mov r0, #botremove
+107|      str r0, .WriteString
+108|      BL Timer
+109|      mov r0, r7
+110|      str r0, .WriteSignedNum
+111|      BL Timer
+112|      mov r0, #botstick
+113|      str r0, .WriteString
+114|      BL Timer
+115|      mov r0, #botremaining
+116|      str r0, .WriteString
+117|      BL Timer
+118|      mov r0, r6
+119|      str r0, .WriteSignedNum
+120|      BL Timer
+121|      cmp r6, #1
+122|      BEQ Winner2       // if computer win
+123|      cmp r6, #0
+124|      BEQ Draw
+125|      mov r0, #humanturn
+126|      str r0, .WriteString
+127|      BL Timer
+128|      mov r0, #ourstick
+129|      str r0, .WriteString
+130|      BL Timer
+131|      mov r0, r5
+132|      str r0, .WriteSignedNum
+133|      BL Timer
+134|      B Asking
+135|Winner1:                //Human win
+136|      BL Timer
+137|      mov r0, #myName
+138|      str r0, .WriteString
+139|      mov r0, #winner
+140|      str r0, .WriteString
+141|      BL Timer
+142|      mov r0, #botname
+143|      str r0, .WriteString
+144|      mov r0, #loser
+145|      str r0, .WriteString
+146|      BL Timer
+147|      B Again
+148|Winner2:                //bot win
+149|      BL Timer
+150|      mov r0, #botname
+151|      str r0, .WriteString
+152|      mov r0, #winner
+153|      str r0, .WriteString
+154|      BL Timer
+155|      mov r0, #myName
+156|      str r0, .WriteString
+157|      mov r0, #loser
+158|      str r0, .WriteString
+159|      BL Timer
+160|      B Again
+161|Again:
+162|      mov r0, #again
+163|      str r0, .WriteString
+164|      mov r0, #userdecision
+165|      str r0, .ReadString
+166|      B Condition3
+167|Gameover:               //game over it's from stage 2, remain useless in stage 3
+168|      mov r0, #gameover
+169|      str r0, .WriteString
+170|      HALT
+171|Draw:                   // draw
+172|      BL Timer
+173|      mov r0, #draw
+174|      str r0, .WriteString
+175|      BL Timer
+176|      B Again
+177|Timer:
+178|      add r8,r8,#1
+179|      cmp r8,r9
+180|      BNE Timer
+181|      mov r8, #0
+182|      mov r9, #5000000
+183|      mov pc,lr
+184|illegal:
+185|      BL Timer
+186|      mov r0, #illegalm
+187|      str r0, .WriteString
+188|      B Computer
+189|msg1: .ASCIZ "Please enter your name\n"
+190|myName: .BLOCK 128
+191|botname: .ASCIZ "Computer"
+192|msg2: .ASCIZ "How many matchsticks (5-100)?\n"
+193|msg3: .ASCIZ "Please try again\n"
+194|urname: .ASCIZ "Player 1 is "
+195|urstick: .ASCIZ "\nMatchsticks: "
+196|player: .ASCIZ "\nPlayer "
+197|stick: .ASCIZ ", there are "
+198|remain: .ASCIZ "matchsticks remaining\n"
+199|remove: .ASCIZ ",how many do you want to remove (1-3)?\n"
+200|gameover: .ASCIZ "Game Over"
+201|turn: .ASCIZ "Computer Player's turn\n"
+202|humanturn: .ASCIZ "\nIt's Your turn\n"
+203|botremove: .ASCIZ "Computer has removed "
+204|botstick: .ASCIZ "sticks\n"
+205|botremaining: .ASCIZ "Computer's matchstick remaining:"
+206|winner: .ASCIZ ", YOU WIN!\n"
+207|loser: .ASCIZ ", YOU LOSE!\n"
+208|draw: .ASCIZ " It's a draw!\n"
+209|again: .ASCIZ "Play again (y/n)?\n"
+210|ourstick: .ASCIZ "Your remaining stick:"
+211|userdecision: .BLOCK 128
+212|illegalm: .ASCIZ " Computer moves again due to perform illegal move\n"
+213|Y:    .ASCIZ 'y'
+214|N:    .ASCIZ 'n'
